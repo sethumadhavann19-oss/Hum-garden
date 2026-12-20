@@ -1,0 +1,45 @@
+:root {
+  --moss: #1e2f2a;
+  --soil: #2b4139;
+  --soil-lit: #4a6b5a;
+  --lichen: #d4e0bf;
+  --muted: #9db3a2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--moss);
+  color: var(--lichen);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.5;
+}
+.app { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.head h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 0 0 1rem; }
+.head p { max-width: 60ch; color: var(--muted); margin: 0 0 2rem; font-size: 1.05rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+button { font: inherit; cursor: pointer; }
+.controls button {
+  background: transparent; color: var(--lichen); border: 1.5px solid var(--muted);
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+}
+.controls button:disabled { opacity: 0.4; cursor: default; }
+.controls .primary { background: #f4b942; border-color: #f4b942; color: #1e2f2a; font-weight: 600; }
+.tempo { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); }
+.tempo input { accent-color: #f4b942; }
+.count { margin-left: auto; color: var(--muted); }
+.bed {
+  display: grid; grid-template-columns: repeat(16, minmax(34px, 1fr)); gap: 4px;
+  overflow-x: auto; padding: 8px; background: #17241f; border-radius: 18px;
+}
+.soil {
+  aspect-ratio: 1; border: 0; border-radius: 8px; background: var(--soil);
+  display: grid; place-items: center; padding: 0; transition: background 0.12s;
+}
+.soil.beat { background: #324a40; }
+.soil.lit { background: var(--soil-lit); }
+.soil:hover { outline: 2px solid var(--muted); outline-offset: -2px; }
+.soil:focus-visible { outline: 3px solid #f4b942; outline-offset: 1px; }
+.plant { width: 80%; height: 80%; border-radius: 50%; transition: transform 0.4s cubic-bezier(.3,1.6,.5,1); }
+.plant.pulse { filter: brightness(1.3); }
+@media (prefers-reduced-motion: reduce) { .plant, .soil { transition: none; } }
